@@ -23,7 +23,7 @@ const stagger = {
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background font-body">
+    <div className="min-h-screen bg-background font-body overflow-x-hidden">
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -85,14 +85,21 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Resumo Profissional */}
-      <section className="py-20 bg-card">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl">
+      {/* Resumo Profissional — sem card, fundo curvo sutil */}
+      <section className="relative py-20">
+        {/* Divisor curvo topo */}
+        <div className="absolute top-0 left-0 right-0 overflow-hidden leading-[0]">
+          <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="w-full h-8 md:h-12">
+            <path d="M0,60 C480,0 960,0 1440,60 L1440,0 L0,0 Z" className="fill-background" />
+          </svg>
+        </div>
+        <div className="absolute inset-0 bg-card -z-10" />
+        <div className="max-w-6xl mx-auto px-6 pt-4">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-5 gap-12 items-center">
+            <motion.div variants={fadeUp} className="md:col-span-2 rounded-[2rem] overflow-hidden shadow-xl">
               <img src={erikaConsultorio} alt="Erika Gonçalves em seu consultório de nutrição integrativa" className="w-full h-auto object-cover" />
             </motion.div>
-            <motion.div variants={fadeUp}>
+            <motion.div variants={fadeUp} className="md:col-span-3">
               <h2 className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-6">
                 Quem é Erika Gonçalves
               </h2>
@@ -118,7 +125,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Diferenciais */}
+      {/* Diferenciais — sem cards, ícones com texto direto */}
       <section className="py-20">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center mb-16">
@@ -129,20 +136,22 @@ const Index = () => {
               Uma abordagem que vai além da contagem de calorias, investiga a causa raiz e trata o ser humano por inteiro.
             </motion.p>
           </motion.div>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid lg:grid-cols-3 gap-8 items-start">
-            <div className="lg:col-span-2 grid sm:grid-cols-2 gap-6">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid lg:grid-cols-3 gap-10 items-start">
+            <div className="lg:col-span-2 grid sm:grid-cols-2 gap-x-10 gap-y-10">
               {[
               { icon: FlaskConical, title: "Biorressonância Magnética", desc: "Identificação de desequilíbrios orgânicos sutis para direcionar o tratamento com precisão." },
               { icon: Brain, title: "Neuronutrição", desc: "Cuidado integrado da saúde mental através da nutrição, tratando mente e corpo como unidade." },
               { icon: Leaf, title: "Homeopatia Integrativa", desc: "Prescrição de compostos bioativos e homeopatia quando necessário ao seu caso." },
               { icon: Activity, title: "Exames Detalhados", desc: "Análise bioquímica completa com exames de sangue, bioimpedância e avaliação corporal." }].
               map((item, i) =>
-              <motion.div key={i} variants={fadeUp} className="bg-card rounded-2xl p-8 shadow-sm border border-border hover:shadow-md transition-shadow">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-                    <item.icon className="w-6 h-6 text-primary" />
+              <motion.div key={i} variants={fadeUp} className="flex gap-4 items-start">
+                  <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <item.icon className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="font-display text-xl font-semibold text-foreground mb-3">{item.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
+                  <div>
+                    <h3 className="font-display text-lg font-semibold text-foreground mb-1.5">{item.title}</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
+                  </div>
                 </motion.div>
               )}
             </div>
@@ -153,9 +162,15 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Serviços */}
-      <section className="py-20 bg-card">
-        <div className="max-w-6xl mx-auto px-6">
+      {/* Serviços — cards mantidos (é o lugar certo para cards) com divisor diagonal */}
+      <section className="relative py-20">
+        <div className="absolute top-0 left-0 right-0 overflow-hidden leading-[0]">
+          <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="w-full h-6 md:h-10">
+            <path d="M0,0 L1440,48 L1440,0 Z" className="fill-background" />
+          </svg>
+        </div>
+        <div className="absolute inset-0 bg-card -z-10" />
+        <div className="max-w-6xl mx-auto px-6 pt-4">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center mb-16">
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4">
               Serviços Especializados
@@ -203,11 +218,17 @@ const Index = () => {
             )}
           </motion.div>
         </div>
+        {/* Divisor curvo inferior */}
+        <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-[0] rotate-180">
+          <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="w-full h-6 md:h-10">
+            <path d="M0,48 C360,0 1080,0 1440,48 L1440,0 L0,0 Z" className="fill-background" />
+          </svg>
+        </div>
       </section>
 
-      {/* Processo de Atendimento */}
-      <section className="py-16 md:py-20">
-        <div className="max-w-5xl mx-auto px-6">
+      {/* Processo de Atendimento — sem cards, layout limpo com timeline */}
+      <section className="py-16 md:py-24">
+        <div className="max-w-4xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4 text-center">
               Como Funciona o Atendimento
@@ -218,10 +239,10 @@ const Index = () => {
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="relative">
-            {/* Linha vertical conectora (desktop) */}
-            <div className="hidden md:block absolute left-8 top-8 bottom-8 w-px bg-border" />
+            {/* Linha vertical */}
+            <div className="absolute left-5 md:left-7 top-6 bottom-6 w-px bg-border" />
 
-            <div className="space-y-6 md:space-y-0 md:grid md:grid-cols-1 md:gap-0">
+            <div className="space-y-10 md:space-y-12">
               {[
               {
                 step: "01",
@@ -249,12 +270,12 @@ const Index = () => {
                 desc: "O plano evolui junto com você. Fazemos adaptações sempre que necessário, buscando um caminho sustentável, prazeroso e eficiente para sua saúde física e mental."
               }].
               map((item, i) =>
-              <motion.div key={i} variants={fadeUp} className="flex gap-4 md:gap-6 items-start md:py-6 relative">
-                  <div className="flex-shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-full bg-primary text-primary-foreground flex items-center justify-center z-10 shadow-md">
-                    <span className="font-display text-lg md:text-xl font-bold">{item.step}</span>
+              <motion.div key={i} variants={fadeUp} className="flex gap-5 md:gap-7 items-start relative pl-1">
+                  <div className="flex-shrink-0 w-10 h-10 md:w-14 md:h-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center z-10">
+                    <span className="font-display text-sm md:text-lg font-bold">{item.step}</span>
                   </div>
-                  <div className="flex-1 bg-card rounded-2xl p-5 md:p-6 border border-border shadow-sm">
-                    <h3 className="font-display text-lg md:text-xl font-semibold text-foreground mb-2">{item.title}</h3>
+                  <div className="flex-1 pt-1 md:pt-2">
+                    <h3 className="font-display text-lg md:text-xl font-semibold text-foreground mb-1.5">{item.title}</h3>
                     <p className="text-muted-foreground text-sm md:text-base leading-relaxed">{item.desc}</p>
                   </div>
                 </motion.div>
@@ -264,15 +285,21 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Para Quem É */}
-      <section className="py-20 bg-card">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div variants={fadeUp}>
-              <h2 className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-6">
+      {/* Para Quem É — grid assimétrico 3/5 */}
+      <section className="relative py-20">
+        <div className="absolute top-0 left-0 right-0 overflow-hidden leading-[0]">
+          <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="w-full h-8 md:h-12">
+            <path d="M0,0 C720,60 1440,0 1440,0 L1440,60 L0,60 Z" className="fill-background" />
+          </svg>
+        </div>
+        <div className="absolute inset-0 bg-card -z-10" />
+        <div className="max-w-6xl mx-auto px-6 pt-4">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-5 gap-12 items-center">
+            <motion.div variants={fadeUp} className="md:col-span-3">
+              <h2 className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-8">
                 Para Quem É Este Atendimento
               </h2>
-              <ul className="space-y-4">
+              <ul className="space-y-5">
                 {[
                 "Mulheres que buscam equilíbrio hormonal e saúde integral",
                 "Quem deseja emagrecer com estratégia e sem restrições radicais",
@@ -283,19 +310,19 @@ const Index = () => {
                 map((item, i) =>
                 <li key={i} className="flex items-start gap-3">
                     <Leaf className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">{item}</span>
+                    <span className="text-muted-foreground leading-relaxed">{item}</span>
                   </li>
                 )}
               </ul>
             </motion.div>
-            <motion.div variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl">
+            <motion.div variants={fadeUp} className="md:col-span-2 rounded-[2rem] overflow-hidden shadow-xl">
               <img src={erikaPortrait} alt="Erika Gonçalves, Nutricionista Integrativa em São Paulo" className="w-full h-auto object-cover" />
             </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Depoimentos */}
+      {/* Depoimentos — sem bordas, visual mais editorial */}
       <section className="py-20">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center mb-16">
@@ -303,7 +330,7 @@ const Index = () => {
               O Que Dizem Meus Pacientes
             </motion.h2>
           </motion.div>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-2 gap-8">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-2 gap-x-12 gap-y-10">
             {[
             {
               name: "Mauricio Telles",
@@ -322,13 +349,13 @@ const Index = () => {
               text: "Erika me ensinou muito sobre reposição de vitaminas, reeducação alimentar e tudo com muita leveza. Ela trouxe um equilíbrio saudável pra mim que espelhou no marido e já segue pro filho, todos atendidos por ela e buscando o melhor. Muita gratidão 🙏"
             }].
             map((dep, i) =>
-            <motion.div key={i} variants={fadeUp} className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm">
-                <div className="flex gap-1 mb-4">
+            <motion.div key={i} variants={fadeUp} className="relative pl-6 border-l-2 border-accent/40">
+                <div className="flex gap-1 mb-3">
                   {[...Array(5)].map((_, j) =>
-                <Star key={j} className="w-4 h-4 fill-accent text-accent" />
+                <Star key={j} className="w-3.5 h-3.5 fill-accent text-accent" />
                 )}
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-5 italic">"{dep.text}"</p>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-4 italic">"{dep.text}"</p>
                 <p className="font-medium text-foreground text-sm">{dep.name}</p>
               </motion.div>
             )}
@@ -336,9 +363,15 @@ const Index = () => {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="py-20 bg-card">
-        <div className="max-w-3xl mx-auto px-6">
+      {/* FAQ — fundo com divisor ondulado */}
+      <section className="relative py-20">
+        <div className="absolute top-0 left-0 right-0 overflow-hidden leading-[0]">
+          <svg viewBox="0 0 1440 50" preserveAspectRatio="none" className="w-full h-6 md:h-10">
+            <path d="M0,50 Q360,0 720,25 T1440,50 L1440,0 L0,0 Z" className="fill-background" />
+          </svg>
+        </div>
+        <div className="absolute inset-0 bg-card -z-10" />
+        <div className="max-w-3xl mx-auto px-6 pt-4">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-12 text-center">
               Perguntas Frequentes
@@ -367,27 +400,31 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Local de Atendimento */}
+      {/* Local de Atendimento — inline, sem cards */}
       <section className="py-20">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-4xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center">
-            <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4">
+            <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-10">
               Local de Atendimento
             </motion.h2>
-            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-6 justify-center mt-8">
-              <div className="bg-card rounded-2xl p-8 border border-border shadow-sm flex-1 max-w-sm mx-auto sm:mx-0">
-                <MapPin className="w-8 h-8 text-primary mb-4 mx-auto" />
-                <h3 className="font-display text-xl font-semibold text-foreground mb-2">Presencial</h3>
-                <p className="text-muted-foreground text-sm">
-                  Diversos pontos de atendimento em São Paulo (Zona Leste, Sul e Oeste), além de Santo André, Santos e Campinas.
-                </p>
+            <motion.div variants={fadeUp} className="grid sm:grid-cols-2 gap-10 text-left max-w-2xl mx-auto">
+              <div className="flex gap-4 items-start">
+                <MapPin className="w-7 h-7 text-primary flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-display text-xl font-semibold text-foreground mb-1.5">Presencial</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    Diversos pontos de atendimento em São Paulo (Zona Leste, Sul e Oeste), além de Santo André, Santos e Campinas.
+                  </p>
+                </div>
               </div>
-              <div className="bg-card rounded-2xl p-8 border border-border shadow-sm flex-1 max-w-sm mx-auto sm:mx-0">
-                <Phone className="w-8 h-8 text-secondary mb-4 mx-auto" />
-                <h3 className="font-display text-xl font-semibold text-foreground mb-2">Online</h3>
-                <p className="text-muted-foreground text-sm">
-                  Atendimento remoto para todo o Brasil. A mesma qualidade e dedicação, onde quer que você esteja.
-                </p>
+              <div className="flex gap-4 items-start">
+                <Phone className="w-7 h-7 text-secondary flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-display text-xl font-semibold text-foreground mb-1.5">Online</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    Atendimento remoto para todo o Brasil. A mesma qualidade e dedicação, onde quer que você esteja.
+                  </p>
+                </div>
               </div>
             </motion.div>
           </motion.div>
@@ -395,8 +432,13 @@ const Index = () => {
       </section>
 
       {/* CTA Final */}
-      <section className="py-20 bg-primary">
-        <div className="max-w-3xl mx-auto px-6 text-center">
+      <section className="relative py-20 bg-primary">
+        <div className="absolute top-0 left-0 right-0 overflow-hidden leading-[0]">
+          <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className="w-full h-6 md:h-8">
+            <path d="M0,40 L1440,0 L1440,0 L0,0 Z" className="fill-background" />
+          </svg>
+        </div>
+        <div className="max-w-3xl mx-auto px-6 text-center pt-4">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-primary-foreground mb-6">
               Comece Sua Transformação Hoje

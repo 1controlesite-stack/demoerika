@@ -135,30 +135,28 @@ const Index = () => {
               Uma abordagem que vai além da contagem de calorias — investiga a causa raiz e trata o ser humano por inteiro.
             </motion.p>
           </motion.div>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: FlaskConical, title: "Biorressonância Magnética", desc: "Identificação de desequilíbrios orgânicos sutis para direcionar o tratamento com precisão." },
-              { icon: Brain, title: "Neuronutrição", desc: "Cuidado integrado da saúde mental através da nutrição — mente e corpo como unidade." },
-              { icon: Leaf, title: "Homeopatia Integrativa", desc: "Prescrição de compostos bioativos e homeopatia quando necessário ao seu caso." },
-              { icon: Activity, title: "Exames Detalhados", desc: "Análise bioquímica completa com exames de sangue, bioimpedância e avaliação corporal." },
-            ].map((item, i) => (
-              <motion.div key={i} variants={fadeUp} className="bg-card rounded-2xl p-8 shadow-sm border border-border hover:shadow-md transition-shadow">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-                  <item.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="font-display text-xl font-semibold text-foreground mb-3">{item.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Imagem Biorressonância — compacta ao lado dos diferenciais */}
-      <section className="py-8">
-        <div className="max-w-2xl mx-auto px-6">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="rounded-2xl overflow-hidden shadow-lg">
-            <img src={erikaBiorressonancia} alt="Atendimento com biorressonância magnética — Erika Gonçalves" className="w-full h-auto object-cover" />
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid lg:grid-cols-3 gap-8 items-start">
+            {/* Cards */}
+            <div className="lg:col-span-2 grid sm:grid-cols-2 gap-6">
+              {[
+                { icon: FlaskConical, title: "Biorressonância Magnética", desc: "Identificação de desequilíbrios orgânicos sutis para direcionar o tratamento com precisão." },
+                { icon: Brain, title: "Neuronutrição", desc: "Cuidado integrado da saúde mental através da nutrição — mente e corpo como unidade." },
+                { icon: Leaf, title: "Homeopatia Integrativa", desc: "Prescrição de compostos bioativos e homeopatia quando necessário ao seu caso." },
+                { icon: Activity, title: "Exames Detalhados", desc: "Análise bioquímica completa com exames de sangue, bioimpedância e avaliação corporal." },
+              ].map((item, i) => (
+                <motion.div key={i} variants={fadeUp} className="bg-card rounded-2xl p-8 shadow-sm border border-border hover:shadow-md transition-shadow">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
+                    <item.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="font-display text-xl font-semibold text-foreground mb-3">{item.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
+                </motion.div>
+              ))}
+            </div>
+            {/* Foto integrada */}
+            <motion.div variants={fadeUp} className="rounded-2xl overflow-hidden shadow-xl hidden lg:block">
+              <img src={erikaBiorressonancia} alt="Atendimento com biorressonância magnética — Erika Gonçalves" className="w-full h-full object-cover" />
+            </motion.div>
           </motion.div>
         </div>
       </section>

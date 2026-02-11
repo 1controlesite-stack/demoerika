@@ -88,16 +88,16 @@ const Index = () => {
       </section>
 
       {/* ── divisor: curva suave ── */}
-      <div className="relative h-10 md:h-16">
+      <div className="relative h-12 md:h-20 -mb-px">
         <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
-          <path d="M0,0 C480,80 960,80 1440,0 L1440,80 L0,80 Z" className="fill-card" />
+          <path d="M0,0 C360,70 1080,70 1440,0 L1440,80 L0,80 Z" className="fill-card opacity-60" />
         </svg>
       </div>
 
       {/* ═══════════ RESUMO PROFISSIONAL ═══════════ */}
-      <section className="bg-card py-16 md:py-20">
+      <section className="bg-card py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-6">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-5 gap-12 items-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-5 gap-12 md:gap-16 items-center">
             <motion.div variants={fadeUp} className="md:col-span-2 rounded-[2rem] overflow-hidden shadow-xl">
               <img src={erikaConsultorio} alt="Erika Gonçalves em seu consultório de nutrição integrativa" className="w-full h-auto object-cover" />
             </motion.div>
@@ -128,58 +128,67 @@ const Index = () => {
       </section>
 
       {/* ── divisor: diagonal sutil ── */}
-      <div className="relative h-8 md:h-12 bg-card">
+      <div className="relative h-10 md:h-16 bg-card -mb-px">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
-          <path d="M0,60 L1440,0 L1440,60 Z" className="fill-background" />
+          <path d="M0,60 L1440,8 L1440,60 Z" className="fill-background opacity-80" />
         </svg>
       </div>
 
       {/* ═══════════ DIFERENCIAIS ═══════════ */}
-      <section className="py-16 md:py-20">
+      <section className="py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-6">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center mb-16">
-            <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4">
-              Diferenciais da Nutrição Integrativa
-            </motion.h2>
-            <motion.p variants={fadeUp} className="text-muted-foreground max-w-2xl mx-auto">
-              Uma abordagem que vai além da contagem de calorias, investiga a causa raiz e trata o ser humano por inteiro.
-            </motion.p>
-          </motion.div>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid lg:grid-cols-5 gap-8 items-stretch">
-            <div className="lg:col-span-3 grid sm:grid-cols-2 gap-x-10 gap-y-10 content-center">
-              {[
-              { icon: FlaskConical, title: "Biorressonância Magnética", desc: "Identificação de desequilíbrios orgânicos sutis para direcionar o tratamento com precisão." },
-              { icon: Brain, title: "Neuronutrição", desc: "Cuidado integrado da saúde mental através da nutrição, tratando mente e corpo como unidade." },
-              { icon: Leaf, title: "Homeopatia Integrativa", desc: "Prescrição de compostos bioativos e homeopatia quando necessário ao seu caso." },
-              { icon: Activity, title: "Exames Detalhados", desc: "Análise bioquímica completa com exames de sangue, bioimpedância e avaliação corporal." }].
-              map((item, i) =>
-              <motion.div key={i} variants={fadeUp} className="flex gap-4 items-start">
-                  <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <item.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-lg font-semibold text-foreground mb-1.5">{item.title}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
-                  </div>
-                </motion.div>
-              )}
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
+            {/* Heading alinhado à esquerda para assimetria */}
+            <div className="md:max-w-xl mb-14 md:mb-16">
+              <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4">
+                Diferenciais da Nutrição Integrativa
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-muted-foreground">
+                Uma abordagem que vai além da contagem de calorias, investiga a causa raiz e trata o ser humano por inteiro.
+              </motion.p>
             </div>
-            <motion.div variants={fadeUp} className="lg:col-span-2 rounded-2xl overflow-hidden shadow-xl hidden lg:block">
-              <img src={erikaBiorressonancia} alt="Atendimento com biorressonância magnética" className="w-full h-full object-cover" />
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Imagem no lado esquerdo — proporção 5/12 */}
+            <motion.div variants={fadeUp} className="lg:col-span-5 rounded-[2rem] overflow-hidden shadow-xl order-2 lg:order-1">
+              <img src={erikaBiorressonancia} alt="Atendimento com biorressonância magnética" className="w-full h-auto object-cover" />
             </motion.div>
+
+            {/* Features no lado direito — proporção 7/12 */}
+            <div className="lg:col-span-7 order-1 lg:order-2">
+              <div className="grid sm:grid-cols-2 gap-8 md:gap-10">
+                {[
+                  { icon: FlaskConical, title: "Biorressonância Magnética", desc: "Identificação de desequilíbrios orgânicos sutis para direcionar o tratamento com precisão." },
+                  { icon: Brain, title: "Neuronutrição", desc: "Cuidado integrado da saúde mental através da nutrição, tratando mente e corpo como unidade." },
+                  { icon: Leaf, title: "Homeopatia Integrativa", desc: "Prescrição de compostos bioativos e homeopatia quando necessário ao seu caso." },
+                  { icon: Activity, title: "Exames Detalhados", desc: "Análise bioquímica completa com exames de sangue, bioimpedância e avaliação corporal." }
+                ].map((item, i) =>
+                  <motion.div key={i} variants={fadeUp} className="flex gap-4 items-start">
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <item.icon className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-lg font-semibold text-foreground mb-1.5">{item.title}</h3>
+                      <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
+                    </div>
+                  </motion.div>
+                )}
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* ── divisor: onda assimétrica ── */}
-      <div className="relative h-10 md:h-14">
+      {/* ── divisor: onda assimétrica suave ── */}
+      <div className="relative h-12 md:h-20 -mb-px">
         <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
-          <path d="M0,40 C300,80 600,0 900,40 C1200,80 1440,20 1440,40 L1440,80 L0,80 Z" className="fill-card" />
+          <path d="M0,50 C400,80 800,10 1440,40 L1440,80 L0,80 Z" className="fill-card opacity-50" />
         </svg>
       </div>
 
       {/* ═══════════ SERVIÇOS ═══════════ */}
-      <section className="bg-card py-16 md:py-20">
+      <section className="bg-card py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center mb-16">
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4">
@@ -191,36 +200,36 @@ const Index = () => {
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-3 gap-8">
             {[
-            {
-              icon: Heart,
-              title: "Consulta Individual",
-              desc: "Avaliação completa com análise clínica, exames laboratoriais, bioimpedância e biorressonância. Atendimento humanizado focado nos seus objetivos.",
-              cta: "consulta individual"
-            },
-            {
-              icon: CalendarCheck,
-              title: "Planos Trimestral e Semestral",
-              desc: "Acompanhamento contínuo com suporte ativo, ajustes no plano alimentar e monitoramento da sua evolução ao longo do tempo.",
-              cta: "planos de acompanhamento"
-            },
-            {
-              icon: ClipboardList,
-              title: "Análise de Exames",
-              desc: "Bioimpedância, exames laboratoriais detalhados e Biorressonância Magnética para compreender a origem dos seus sintomas.",
-              cta: "análise de exames"
-            }].
-            map((item, i) =>
-            <motion.div key={i} variants={fadeUp} className="bg-background rounded-2xl p-8 shadow-sm border border-border hover:shadow-md transition-shadow flex flex-col">
+              {
+                icon: Heart,
+                title: "Consulta Individual",
+                desc: "Avaliação completa com análise clínica, exames laboratoriais, bioimpedância e biorressonância. Atendimento humanizado focado nos seus objetivos.",
+                cta: "consulta individual"
+              },
+              {
+                icon: CalendarCheck,
+                title: "Planos Trimestral e Semestral",
+                desc: "Acompanhamento contínuo com suporte ativo, ajustes no plano alimentar e monitoramento da sua evolução ao longo do tempo.",
+                cta: "planos de acompanhamento"
+              },
+              {
+                icon: ClipboardList,
+                title: "Análise de Exames",
+                desc: "Bioimpedância, exames laboratoriais detalhados e Biorressonância Magnética para compreender a origem dos seus sintomas.",
+                cta: "análise de exames"
+              }
+            ].map((item, i) =>
+              <motion.div key={i} variants={fadeUp} className="bg-background rounded-2xl p-8 shadow-sm border border-border hover:shadow-md transition-shadow flex flex-col">
                 <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-5">
                   <item.icon className="w-6 h-6 text-secondary" />
                 </div>
                 <h3 className="font-display text-2xl font-semibold text-foreground mb-3">{item.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-6">{item.desc}</p>
                 <a
-                href={waLink(item.cta)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-accent-foreground bg-accent/20 hover:bg-accent/30 px-5 py-2.5 rounded-full transition-colors self-start">
+                  href={waLink(item.cta)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-accent-foreground bg-accent/20 hover:bg-accent/30 px-5 py-2.5 rounded-full transition-colors self-start">
                   <WhatsAppIcon className="w-4 h-4" />
                   Saiba Mais
                 </a>
@@ -231,20 +240,20 @@ const Index = () => {
       </section>
 
       {/* ── divisor: curva invertida ── */}
-      <div className="relative h-10 md:h-14 bg-card">
+      <div className="relative h-12 md:h-20 bg-card -mb-px">
         <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
-          <path d="M0,0 C360,80 1080,80 1440,0 L1440,80 L0,80 Z" className="fill-background" />
+          <path d="M0,10 C480,80 960,80 1440,10 L1440,80 L0,80 Z" className="fill-background opacity-70" />
         </svg>
       </div>
 
       {/* ═══════════ PROCESSO DE ATENDIMENTO ═══════════ */}
-      <section className="py-16 md:py-24">
+      <section className="py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4 text-center">
               Como Funciona o Atendimento
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-muted-foreground text-center max-w-2xl mx-auto mb-12 md:mb-16">
+            <motion.p variants={fadeUp} className="text-muted-foreground text-center max-w-2xl mx-auto mb-14 md:mb-18">
               Do primeiro contato até o acompanhamento contínuo, cada etapa é pensada para cuidar de você com profundidade.
             </motion.p>
           </motion.div>
@@ -254,33 +263,33 @@ const Index = () => {
 
             <div className="space-y-10 md:space-y-12">
               {[
-              {
-                step: "01",
-                title: "Questionário pré-consulta",
-                desc: "Antes do nosso encontro, você preenche um questionário detalhado por e-mail. Analiso cada resposta com antecedência para que a consulta seja 100% focada em você."
-              },
-              {
-                step: "02",
-                title: "Consulta com investigação completa",
-                desc: "Realizamos a análise bioquímica dos seus exames de sangue, avaliação corporal com adipômetro e bioimpedância, além da Biorressonância Magnética para identificar desequilíbrios que exames tradicionais não captam."
-              },
-              {
-                step: "03",
-                title: "Seu plano personalizado",
-                desc: "Em até 5 dias úteis você recebe: relatório detalhado sobre o seu organismo, plano alimentar adaptado à sua rotina e metas, e prescrição integrativa com suplementação e homeopatia quando necessário."
-              },
-              {
-                step: "04",
-                title: "Suporte contínuo por 45 dias",
-                desc: "Você não fica sozinha depois da consulta. Ofereço acompanhamento ativo para tirar dúvidas, manter a motivação e garantir que a mudança de hábitos aconteça de verdade."
-              },
-              {
-                step: "05",
-                title: "Ajustes e evolução",
-                desc: "O plano evolui junto com você. Fazemos adaptações sempre que necessário, buscando um caminho sustentável, prazeroso e eficiente para sua saúde física e mental."
-              }].
-              map((item, i) =>
-              <motion.div key={i} variants={fadeUp} className="flex gap-5 md:gap-7 items-start relative pl-1">
+                {
+                  step: "01",
+                  title: "Questionário pré-consulta",
+                  desc: "Antes do nosso encontro, você preenche um questionário detalhado por e-mail. Analiso cada resposta com antecedência para que a consulta seja 100% focada em você."
+                },
+                {
+                  step: "02",
+                  title: "Consulta com investigação completa",
+                  desc: "Realizamos a análise bioquímica dos seus exames de sangue, avaliação corporal com adipômetro e bioimpedância, além da Biorressonância Magnética para identificar desequilíbrios que exames tradicionais não captam."
+                },
+                {
+                  step: "03",
+                  title: "Seu plano personalizado",
+                  desc: "Em até 5 dias úteis você recebe: relatório detalhado sobre o seu organismo, plano alimentar adaptado à sua rotina e metas, e prescrição integrativa com suplementação e homeopatia quando necessário."
+                },
+                {
+                  step: "04",
+                  title: "Suporte contínuo por 45 dias",
+                  desc: "Você não fica sozinha depois da consulta. Ofereço acompanhamento ativo para tirar dúvidas, manter a motivação e garantir que a mudança de hábitos aconteça de verdade."
+                },
+                {
+                  step: "05",
+                  title: "Ajustes e evolução",
+                  desc: "O plano evolui junto com você. Fazemos adaptações sempre que necessário, buscando um caminho sustentável, prazeroso e eficiente para sua saúde física e mental."
+                }
+              ].map((item, i) =>
+                <motion.div key={i} variants={fadeUp} className="flex gap-5 md:gap-7 items-start relative pl-1">
                   <div className="flex-shrink-0 w-10 h-10 md:w-14 md:h-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center z-10">
                     <span className="font-display text-sm md:text-lg font-bold">{item.step}</span>
                   </div>
@@ -296,88 +305,88 @@ const Index = () => {
       </section>
 
       {/* ── divisor: diagonal oposta ── */}
-      <div className="relative h-8 md:h-12">
+      <div className="relative h-10 md:h-16 -mb-px">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
-          <path d="M0,0 L1440,60 L1440,60 L0,60 Z" className="fill-card" />
+          <path d="M0,8 L1440,52 L1440,60 L0,60 Z" className="fill-card opacity-50" />
         </svg>
       </div>
 
-      {/* ═══════════ PARA QUEM É — grid 3/5 ═══════════ */}
-      <section className="bg-card py-16 md:py-20">
+      {/* ═══════════ PARA QUEM É — grid 2/3 invertido ═══════════ */}
+      <section className="bg-card py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-6">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-5 gap-12 items-center">
-            <motion.div variants={fadeUp} className="md:col-span-3">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-5 gap-12 md:gap-16 items-center">
+            <motion.div variants={fadeUp} className="md:col-span-2 rounded-[2rem] overflow-hidden shadow-xl order-2 md:order-1">
+              <img src={erikaPortrait} alt="Erika Gonçalves, Nutricionista Integrativa em São Paulo" className="w-full h-auto object-cover" />
+            </motion.div>
+            <motion.div variants={fadeUp} className="md:col-span-3 order-1 md:order-2">
               <h2 className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-8">
                 Para Quem É Este Atendimento
               </h2>
               <ul className="space-y-5">
                 {[
-                "Mulheres que buscam equilíbrio hormonal e saúde integral",
-                "Quem deseja emagrecer com estratégia e sem restrições radicais",
-                "Pessoas com doenças crônicas que querem investigar a causa raiz",
-                "Quem enfrenta desafios com fertilidade e quer suporte nutricional",
-                "Pessoas que sentem que a saúde mental afeta o corpo, e vice-versa",
-                "Famílias inteiras que querem transformar sua relação com a alimentação"].
-                map((item, i) =>
-                <li key={i} className="flex items-start gap-3">
+                  "Mulheres que buscam equilíbrio hormonal e saúde integral",
+                  "Quem deseja emagrecer com estratégia e sem restrições radicais",
+                  "Pessoas com doenças crônicas que querem investigar a causa raiz",
+                  "Quem enfrenta desafios com fertilidade e quer suporte nutricional",
+                  "Pessoas que sentem que a saúde mental afeta o corpo, e vice-versa",
+                  "Famílias inteiras que querem transformar sua relação com a alimentação"
+                ].map((item, i) =>
+                  <li key={i} className="flex items-start gap-3">
                     <Leaf className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                     <span className="text-muted-foreground leading-relaxed">{item}</span>
                   </li>
                 )}
               </ul>
             </motion.div>
-            <motion.div variants={fadeUp} className="md:col-span-2 rounded-[2rem] overflow-hidden shadow-xl">
-              <img src={erikaPortrait} alt="Erika Gonçalves, Nutricionista Integrativa em São Paulo" className="w-full h-auto object-cover" />
-            </motion.div>
           </motion.div>
         </div>
       </section>
 
       {/* ── divisor: onda suave ── */}
-      <div className="relative h-10 md:h-14 bg-card">
+      <div className="relative h-12 md:h-20 bg-card -mb-px">
         <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
-          <path d="M0,20 C480,80 960,0 1440,40 L1440,80 L0,80 Z" className="fill-background" />
+          <path d="M0,30 C600,80 900,10 1440,50 L1440,80 L0,80 Z" className="fill-background opacity-60" />
         </svg>
       </div>
 
-      {/* ═══════════ CREDENCIAIS — fotos livro e certificado ═══════════ */}
-      <section className="py-16 md:py-20">
+      {/* ═══════════ CREDENCIAIS — grid 3/2 ═══════════ */}
+      <section className="py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-6">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center mb-12">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="md:text-right md:max-w-xl md:ml-auto mb-14">
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4">
               Formação e Reconhecimento
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-muted-foreground max-w-2xl mx-auto">
+            <motion.p variants={fadeUp} className="text-muted-foreground">
               Conhecimento técnico profundo aliado a uma prática clínica humanizada e em constante evolução.
             </motion.p>
           </motion.div>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            <motion.div variants={fadeUp} className="flex gap-6 items-start">
-              <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0 mt-1">
-                <Award className="w-6 h-6 text-accent" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-display text-xl font-semibold text-foreground mb-3">Especialização Contínua</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-                  Formação especializada em Nutrição Clínica Integrativa Funcional, Homeopatia e Neuronutrição, com certificações que garantem um atendimento seguro, atualizado e baseado em evidências.
-                </p>
-                <div className="rounded-2xl overflow-hidden shadow-lg">
-                  <img src={erikaCertificado} alt="Certificado de especialização de Erika Gonçalves" className="w-full h-auto object-cover" />
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-2 gap-10 md:gap-14">
+            <motion.div variants={fadeUp}>
+              <div className="flex gap-4 items-center mb-5">
+                <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
+                  <Award className="w-5 h-5 text-accent" />
                 </div>
+                <h3 className="font-display text-xl font-semibold text-foreground">Especialização Contínua</h3>
+              </div>
+              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                Formação especializada em Nutrição Clínica Integrativa Funcional, Homeopatia e Neuronutrição, com certificações que garantem um atendimento seguro, atualizado e baseado em evidências.
+              </p>
+              <div className="rounded-2xl overflow-hidden shadow-lg">
+                <img src={erikaCertificado} alt="Certificado de especialização de Erika Gonçalves" className="w-full h-auto object-cover" />
               </div>
             </motion.div>
-            <motion.div variants={fadeUp} className="flex gap-6 items-start">
-              <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-1">
-                <BookOpen className="w-6 h-6 text-secondary" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-display text-xl font-semibold text-foreground mb-3">Conhecimento Compartilhado</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-                  Além do consultório, compartilho conhecimento para que mais pessoas tenham acesso a uma nutrição de qualidade, consciente e transformadora.
-                </p>
-                <div className="rounded-2xl overflow-hidden shadow-lg">
-                  <img src={erikaLivro} alt="Erika Gonçalves e seu trabalho com nutrição integrativa" className="w-full h-auto object-cover" />
+            <motion.div variants={fadeUp}>
+              <div className="flex gap-4 items-center mb-5">
+                <div className="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                  <BookOpen className="w-5 h-5 text-secondary" />
                 </div>
+                <h3 className="font-display text-xl font-semibold text-foreground">Conhecimento Compartilhado</h3>
+              </div>
+              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                Além do consultório, compartilho conhecimento para que mais pessoas tenham acesso a uma nutrição de qualidade, consciente e transformadora.
+              </p>
+              <div className="rounded-2xl overflow-hidden shadow-lg">
+                <img src={erikaLivro} alt="Erika Gonçalves e seu trabalho com nutrição integrativa" className="w-full h-auto object-cover" />
               </div>
             </motion.div>
           </motion.div>
@@ -385,14 +394,14 @@ const Index = () => {
       </section>
 
       {/* ── divisor: curva suave ── */}
-      <div className="relative h-8 md:h-12">
+      <div className="relative h-10 md:h-16 -mb-px">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
-          <path d="M0,60 C720,0 1440,60 1440,60 L1440,60 L0,60 Z" className="fill-card" />
+          <path d="M0,50 C720,5 1440,50 1440,50 L1440,60 L0,60 Z" className="fill-card opacity-40" />
         </svg>
       </div>
 
       {/* ═══════════ DEPOIMENTOS ═══════════ */}
-      <section className="bg-card py-16 md:py-20">
+      <section className="bg-card py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center mb-16">
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4">
@@ -401,28 +410,28 @@ const Index = () => {
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-2 gap-x-12 gap-y-10">
             {[
-            {
-              name: "Mauricio Telles",
-              text: "Excelente profissional, está sempre acompanhando seus pacientes de perto. Demonstra um grande cuidado e responsabilidade com a rotina e a saúde dos seus pacientes. Tem me ajudado a criar um estilo de vida saudável, tenho sentido uma grande diferença em tão pouco tempo. Gratidão."
-            },
-            {
-              name: "Fatima Lão",
-              text: "Profissional extremamente séria. Sou diabética e estava descompensada há mais de 2 anos. Os médicos só aumentando as doses dos remédios. Com o controle alimentar proposto pela Erika e as homeopatias, em 22 dias já emagreci 4 kg e minha glicemia baixou muito a ponto de reduzir os medicamentos."
-            },
-            {
-              name: "Heloisa Castro",
-              text: "Erika me surpreendeu muito positivamente. Sua calma e segurança traz a certeza de que fiz a melhor escolha. Ela explica com muito cuidado e clareza todas as dúvidas que temos e tem muito conhecimento e propriedade no que diz. Super recomendo!"
-            },
-            {
-              name: "Cristiane Betti",
-              text: "Erika me ensinou muito sobre reposição de vitaminas, reeducação alimentar e tudo com muita leveza. Ela trouxe um equilíbrio saudável pra mim que espelhou no marido e já segue pro filho, todos atendidos por ela e buscando o melhor. Muita gratidão 🙏"
-            }].
-            map((dep, i) =>
-            <motion.div key={i} variants={fadeUp} className="relative pl-6 border-l-2 border-accent/40">
+              {
+                name: "Mauricio Telles",
+                text: "Excelente profissional, está sempre acompanhando seus pacientes de perto. Demonstra um grande cuidado e responsabilidade com a rotina e a saúde dos seus pacientes. Tem me ajudado a criar um estilo de vida saudável, tenho sentido uma grande diferença em tão pouco tempo. Gratidão."
+              },
+              {
+                name: "Fatima Lão",
+                text: "Profissional extremamente séria. Sou diabética e estava descompensada há mais de 2 anos. Os médicos só aumentando as doses dos remédios. Com o controle alimentar proposto pela Erika e as homeopatias, em 22 dias já emagreci 4 kg e minha glicemia baixou muito a ponto de reduzir os medicamentos."
+              },
+              {
+                name: "Heloisa Castro",
+                text: "Erika me surpreendeu muito positivamente. Sua calma e segurança traz a certeza de que fiz a melhor escolha. Ela explica com muito cuidado e clareza todas as dúvidas que temos e tem muito conhecimento e propriedade no que diz. Super recomendo!"
+              },
+              {
+                name: "Cristiane Betti",
+                text: "Erika me ensinou muito sobre reposição de vitaminas, reeducação alimentar e tudo com muita leveza. Ela trouxe um equilíbrio saudável pra mim que espelhou no marido e já segue pro filho, todos atendidos por ela e buscando o melhor. Muita gratidão 🙏"
+              }
+            ].map((dep, i) =>
+              <motion.div key={i} variants={fadeUp} className="relative pl-6 border-l-2 border-accent/40">
                 <div className="flex gap-1 mb-3">
                   {[...Array(5)].map((_, j) =>
-                <Star key={j} className="w-3.5 h-3.5 fill-accent text-accent" />
-                )}
+                    <Star key={j} className="w-3.5 h-3.5 fill-accent text-accent" />
+                  )}
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-4 italic">"{dep.text}"</p>
                 <p className="font-medium text-foreground text-sm">{dep.name}</p>
@@ -432,15 +441,15 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── divisor: diagonal oposta ── */}
-      <div className="relative h-8 md:h-12 bg-card">
+      {/* ── divisor: diagonal para FAQ ── */}
+      <div className="relative h-10 md:h-14 bg-card -mb-px">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
-          <path d="M0,60 L1440,0 L1440,60 Z" className="fill-background" />
+          <path d="M0,52 L1440,8 L1440,60 Z" className="fill-background opacity-70" />
         </svg>
       </div>
 
       {/* ═══════════ FAQ ═══════════ */}
-      <section className="py-16 md:py-20">
+      <section className="py-20 md:py-28">
         <div className="max-w-3xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-12 text-center">
@@ -471,14 +480,14 @@ const Index = () => {
       </section>
 
       {/* ── divisor: onda suave antes do local ── */}
-      <div className="relative h-10 md:h-14">
+      <div className="relative h-12 md:h-20 -mb-px">
         <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
-          <path d="M0,80 C480,0 960,0 1440,80 L1440,80 L0,80 Z" className="fill-card" />
+          <path d="M0,70 C480,10 960,10 1440,70 L1440,80 L0,80 Z" className="fill-card opacity-50" />
         </svg>
       </div>
 
       {/* ═══════════ LOCAL DE ATENDIMENTO ═══════════ */}
-      <section className="bg-card py-16 md:py-20">
+      <section className="bg-card py-20 md:py-24">
         <div className="max-w-4xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center">
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-10">
@@ -509,14 +518,14 @@ const Index = () => {
       </section>
 
       {/* ── divisor: diagonal para CTA ── */}
-      <div className="relative h-8 md:h-12 bg-card">
+      <div className="relative h-10 md:h-14 bg-card -mb-px">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
-          <path d="M0,0 L1440,60 L1440,60 L0,60 Z" className="fill-primary" />
+          <path d="M0,8 L1440,52 L1440,60 L0,60 Z" className="fill-primary opacity-90" />
         </svg>
       </div>
 
       {/* ═══════════ CTA FINAL ═══════════ */}
-      <section className="bg-primary py-16 md:py-20">
+      <section className="bg-primary py-20 md:py-24">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-primary-foreground mb-6">
@@ -575,8 +584,8 @@ const Index = () => {
         aria-label="Conversar pelo WhatsApp">
         <WhatsAppIcon className="w-7 h-7" />
       </a>
-    </div>);
-
+    </div>
+  );
 };
 
 export default Index;

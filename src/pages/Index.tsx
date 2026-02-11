@@ -35,7 +35,6 @@ const Index = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-full text-sm font-medium hover:opacity-90 transition-opacity">
-
             <WhatsAppIcon className="w-4 h-4" />
             Agendar Consulta
           </a>
@@ -53,12 +52,10 @@ const Index = () => {
               <motion.h1
                 variants={fadeUp}
                 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground leading-tight mb-6">
-
                 Nutrição de Precisão com Humanização em São Paulo
               </motion.h1>
               <motion.p variants={fadeUp} className="text-muted-foreground text-lg leading-relaxed mb-8 max-w-lg">
                 Estratégias de saúde desenhadas para a sua individualidade, respeitando sua história, seu metabolismo único e sua integridade física e emocional.
-              
               </motion.p>
               <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4">
                 <a
@@ -66,7 +63,6 @@ const Index = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-medium text-base hover:opacity-90 transition-opacity shadow-lg">
-
                   <WhatsAppIcon className="w-5 h-5" />
                   Agende sua Consulta
                 </a>
@@ -77,7 +73,6 @@ const Index = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="order-1 md:order-2 flex justify-center">
-
               <div className="relative">
                 <div className="w-72 h-96 md:w-80 md:h-[28rem] lg:w-96 lg:h-[32rem] rounded-[2rem] overflow-hidden shadow-2xl">
                   <img src={erikaHero} alt="Erika Gonçalves — Nutricionista Integrativa" className="w-full h-full object-cover" />
@@ -105,17 +100,16 @@ const Index = () => {
                 Especialista em <strong className="text-foreground">saúde da mulher, emagrecimento, fertilidade, doenças crônicas e saúde mental</strong>, com formação em Nutrição Clínica Integrativa Funcional, Homeopatia e Neuronutrição.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Meu foco não é prescrever dietas para doenças — é desenhar estratégias de saúde para <em>pessoas</em>. Cuido da mente e do corpo como uma unidade indissociável, investigando a fundo cada sintoma para encontrar a verdadeira origem do desequilíbrio.
+                Meu foco não é prescrever dietas para doenças. É desenhar estratégias de saúde para <em>pessoas</em>. Cuido da mente e do corpo como uma unidade indissociável, investigando a fundo cada sintoma para encontrar a verdadeira origem do desequilíbrio.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Ao receber seu planejamento nutricional, você recebe também um <strong className="text-foreground">relatório integrativo</strong> com a análise detalhada dos seus exames — clareza total sobre o que acontece no seu organismo.
+                Ao receber seu planejamento nutricional, você recebe também um <strong className="text-foreground">relatório integrativo</strong> com a análise detalhada dos seus exames, para que você tenha clareza total sobre o que acontece no seu organismo.
               </p>
               <a
                 href={waLink("atendimento com a Erika Gonçalves")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-primary font-medium hover:text-primary/80 transition-colors">
-
                 <WhatsAppIcon className="w-4 h-4" />
                 Converse comigo pelo WhatsApp
               </a>
@@ -136,11 +130,10 @@ const Index = () => {
             </motion.p>
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid lg:grid-cols-3 gap-8 items-start">
-            {/* Cards */}
             <div className="lg:col-span-2 grid sm:grid-cols-2 gap-6">
               {[
               { icon: FlaskConical, title: "Biorressonância Magnética", desc: "Identificação de desequilíbrios orgânicos sutis para direcionar o tratamento com precisão." },
-              { icon: Brain, title: "Neuronutrição", desc: "Cuidado integrado da saúde mental através da nutrição — mente e corpo como unidade." },
+              { icon: Brain, title: "Neuronutrição", desc: "Cuidado integrado da saúde mental através da nutrição, tratando mente e corpo como unidade." },
               { icon: Leaf, title: "Homeopatia Integrativa", desc: "Prescrição de compostos bioativos e homeopatia quando necessário ao seu caso." },
               { icon: Activity, title: "Exames Detalhados", desc: "Análise bioquímica completa com exames de sangue, bioimpedância e avaliação corporal." }].
               map((item, i) =>
@@ -153,9 +146,8 @@ const Index = () => {
                 </motion.div>
               )}
             </div>
-            {/* Foto integrada */}
             <motion.div variants={fadeUp} className="rounded-2xl overflow-hidden shadow-xl hidden lg:block">
-              <img src={erikaBiorressonancia} alt="Atendimento com biorressonância magnética — Erika Gonçalves" className="w-full h-full object-cover" />
+              <img src={erikaBiorressonancia} alt="Atendimento com biorressonância magnética" className="w-full h-full object-cover" />
             </motion.div>
           </motion.div>
         </div>
@@ -204,7 +196,6 @@ const Index = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-medium text-accent-foreground bg-accent/20 hover:bg-accent/30 px-5 py-2.5 rounded-full transition-colors self-start">
-
                   <WhatsAppIcon className="w-4 h-4" />
                   Saiba Mais
                 </a>
@@ -215,54 +206,60 @@ const Index = () => {
       </section>
 
       {/* Processo de Atendimento */}
-      <section className="py-20">
-        <div className="max-w-6xl mx-auto px-6">
+      <section className="py-16 md:py-20">
+        <div className="max-w-5xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4 text-center">
               Como Funciona o Atendimento
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-muted-foreground text-center max-w-2xl mx-auto mb-16">
-              Um processo estruturado para garantir resultados reais e duradouros.
+            <motion.p variants={fadeUp} className="text-muted-foreground text-center max-w-2xl mx-auto mb-12 md:mb-16">
+              Do primeiro contato até o acompanhamento contínuo, cada etapa é pensada para cuidar de você com profundidade.
             </motion.p>
           </motion.div>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="space-y-8">
-            {[
-            {
-              step: "01",
-              title: "Mapeamento Antecipado",
-              desc: "Você recebe um questionário pré-consulta por e-mail. Analiso suas respostas detalhadamente antes do nosso encontro, para que cada minuto seja focado em soluções e nos seus objetivos específicos."
-            },
-            {
-              step: "02",
-              title: "Diagnóstico Clínico e Tecnológico",
-              desc: "Investigação profunda em três frentes: análise bioquímica dos seus exames de sangue, avaliação da composição corporal com adipômetro e bioimpedância, e Biorressonância Magnética para identificar desequilíbrios sutis."
-            },
-            {
-              step: "03",
-              title: "Planejamento Estratégico Personalizado",
-              desc: "Em até 5 dias úteis, você recebe: relatório detalhado sobre o seu organismo, plano alimentar personalizado focado na sua rotina e metas, e prescrição integrativa com suplementação e homeopatia quando necessário."
-            },
-            {
-              step: "04",
-              title: "Acompanhamento Ativo por 45 Dias",
-              desc: "Suporte contínuo para tirar dúvidas, manter a motivação e garantir a mudança de hábitos. Meu trabalho não termina na entrega do plano."
-            },
-            {
-              step: "05",
-              title: "Ajustes e Refinamento",
-              desc: "Adaptações na dieta e na estratégia sempre que necessário. O objetivo é um plano sustentável, prazeroso e eficiente para sua saúde física e mental."
-            }].
-            map((item, i) =>
-            <motion.div key={i} variants={fadeUp} className="flex gap-6 md:gap-8 items-start">
-                <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
-                  <span className="font-display text-xl font-bold text-primary">{item.step}</span>
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-display text-xl md:text-2xl font-semibold text-foreground mb-2">{item.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
-                </div>
-              </motion.div>
-            )}
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="relative">
+            {/* Linha vertical conectora (desktop) */}
+            <div className="hidden md:block absolute left-8 top-8 bottom-8 w-px bg-border" />
+
+            <div className="space-y-6 md:space-y-0 md:grid md:grid-cols-1 md:gap-0">
+              {[
+              {
+                step: "01",
+                title: "Questionário pré-consulta",
+                desc: "Antes do nosso encontro, você preenche um questionário detalhado por e-mail. Analiso cada resposta com antecedência para que a consulta seja 100% focada em você."
+              },
+              {
+                step: "02",
+                title: "Consulta com investigação completa",
+                desc: "Realizamos a análise bioquímica dos seus exames de sangue, avaliação corporal com adipômetro e bioimpedância, além da Biorressonância Magnética para identificar desequilíbrios que exames tradicionais não captam."
+              },
+              {
+                step: "03",
+                title: "Seu plano personalizado",
+                desc: "Em até 5 dias úteis você recebe: relatório detalhado sobre o seu organismo, plano alimentar adaptado à sua rotina e metas, e prescrição integrativa com suplementação e homeopatia quando necessário."
+              },
+              {
+                step: "04",
+                title: "Suporte contínuo por 45 dias",
+                desc: "Você não fica sozinha depois da consulta. Ofereço acompanhamento ativo para tirar dúvidas, manter a motivação e garantir que a mudança de hábitos aconteça de verdade."
+              },
+              {
+                step: "05",
+                title: "Ajustes e evolução",
+                desc: "O plano evolui junto com você. Fazemos adaptações sempre que necessário, buscando um caminho sustentável, prazeroso e eficiente para sua saúde física e mental."
+              }].
+              map((item, i) =>
+              <motion.div key={i} variants={fadeUp} className="flex gap-4 md:gap-6 items-start md:py-6 relative">
+                  <div className="flex-shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-full bg-primary text-primary-foreground flex items-center justify-center z-10 shadow-md">
+                    <span className="font-display text-lg md:text-xl font-bold">{item.step}</span>
+                  </div>
+                  <div className="flex-1 bg-card rounded-2xl p-5 md:p-6 border border-border shadow-sm">
+                    <h3 className="font-display text-lg md:text-xl font-semibold text-foreground mb-2">{item.title}</h3>
+                    <p className="text-muted-foreground text-sm md:text-base leading-relaxed">{item.desc}</p>
+                  </div>
+                </motion.div>
+              )}
+            </div>
           </motion.div>
         </div>
       </section>
@@ -281,7 +278,7 @@ const Index = () => {
                 "Quem deseja emagrecer com estratégia e sem restrições radicais",
                 "Pessoas com doenças crônicas que querem investigar a causa raiz",
                 "Quem enfrenta desafios com fertilidade e quer suporte nutricional",
-                "Pessoas que sentem que a saúde mental afeta o corpo — e vice-versa",
+                "Pessoas que sentem que a saúde mental afeta o corpo, e vice-versa",
                 "Famílias inteiras que querem transformar sua relação com a alimentação"].
                 map((item, i) =>
                 <li key={i} className="flex items-start gap-3">
@@ -292,7 +289,7 @@ const Index = () => {
               </ul>
             </motion.div>
             <motion.div variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl">
-              <img src={erikaPortrait} alt="Erika Gonçalves — Nutricionista Integrativa em São Paulo" className="w-full h-auto object-cover" />
+              <img src={erikaPortrait} alt="Erika Gonçalves, Nutricionista Integrativa em São Paulo" className="w-full h-auto object-cover" />
             </motion.div>
           </motion.div>
         </div>
@@ -325,7 +322,7 @@ const Index = () => {
               text: "Erika me ensinou muito sobre reposição de vitaminas, reeducação alimentar e tudo com muita leveza. Ela trouxe um equilíbrio saudável pra mim que espelhou no marido e já segue pro filho, todos atendidos por ela e buscando o melhor. Muita gratidão 🙏"
             }].
             map((dep, i) =>
-            <motion.div key={i} variants={fadeUp} className="bg-card rounded-2xl p-8 border border-border shadow-sm">
+            <motion.div key={i} variants={fadeUp} className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm">
                 <div className="flex gap-1 mb-4">
                   {[...Array(5)].map((_, j) =>
                 <Star key={j} className="w-4 h-4 fill-accent text-accent" />
@@ -349,19 +346,19 @@ const Index = () => {
             <motion.div variants={fadeUp}>
               <Accordion type="single" collapsible className="space-y-3">
                 <AccordionItem value="1" className="bg-background rounded-xl border border-border px-6">
-                  <AccordionTrigger className="font-display text-lg font-semibold text-foreground hover:no-underline py-5">
+                  <AccordionTrigger className="font-display text-base md:text-lg font-semibold text-foreground hover:no-underline py-5">
                     Qual a diferença entre a nutrição comum e a integrativa?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
-                    A principal diferença está no foco da investigação e na amplitude do tratamento. Enquanto a nutrição tradicional muitas vezes foca no sintoma ou na contagem de calorias, a nutrição integrativa foca na <strong className="text-foreground">causa raiz</strong> e no ser humano por trás do diagnóstico. A medicina convencional trata a doença — a Nutrição Integrativa quer o ser humano curado.
+                    A principal diferença está no foco. A nutrição tradicional muitas vezes trata o sintoma ou conta calorias. Já a nutrição integrativa investiga a <strong className="text-foreground">causa raiz</strong> e enxerga o ser humano por trás do diagnóstico. Não basta tratar a doença: o objetivo é devolver saúde e equilíbrio para a pessoa como um todo.
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="2" className="bg-background rounded-xl border border-border px-6">
-                  <AccordionTrigger className="font-display text-lg font-semibold text-foreground hover:no-underline py-5">
+                  <AccordionTrigger className="font-display text-base md:text-lg font-semibold text-foreground hover:no-underline py-5">
                     Vou ter que cortar tudo o que eu gosto de comer?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
-                    Nutrição Integrativa não é sobre dieta restritiva. Através da Biorressonância e da análise da sua Individualidade Bioquímica, identifico o que é compatível com o seu organismo hoje. Às vezes, um alimento "saudável" pode estar inflamando o seu corpo. O foco não é "cortar por cortar", mas <strong className="text-foreground">substituir o que te agride por aquilo que te nutre e te dá energia</strong>.
+                    De forma alguma. Nutrição Integrativa não é sobre dieta restritiva. Através da Biorressonância e da análise da sua individualidade bioquímica, identifico o que é compatível com o seu organismo. Às vezes, um alimento considerado "saudável" pode estar inflamando o seu corpo. O foco é <strong className="text-foreground">substituir o que te agride por aquilo que te nutre e te dá energia</strong>.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
@@ -382,7 +379,7 @@ const Index = () => {
                 <MapPin className="w-8 h-8 text-primary mb-4 mx-auto" />
                 <h3 className="font-display text-xl font-semibold text-foreground mb-2">Presencial</h3>
                 <p className="text-muted-foreground text-sm">
-                  Diversos pontos de atendimento em São Paulo — Zona Leste, Sul e Oeste — além de Santo André, Santos e Campinas.
+                  Diversos pontos de atendimento em São Paulo (Zona Leste, Sul e Oeste), além de Santo André, Santos e Campinas.
                 </p>
               </div>
               <div className="bg-card rounded-2xl p-8 border border-border shadow-sm flex-1 max-w-sm mx-auto sm:mx-0">
@@ -413,7 +410,6 @@ const Index = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-primary-foreground text-foreground px-10 py-4 rounded-full font-semibold text-lg hover:opacity-90 transition-opacity shadow-xl">
-
               <WhatsAppIcon className="w-6 h-6" />
               Fale Comigo no WhatsApp
             </motion.a>
@@ -437,7 +433,6 @@ const Index = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-background/80 hover:text-background text-sm transition-colors">
-
               <WhatsAppIcon className="w-4 h-4" />
               (11) 95367-5307
             </a>
@@ -457,7 +452,6 @@ const Index = () => {
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white rounded-full flex items-center justify-center shadow-xl transition-colors"
         aria-label="Conversar pelo WhatsApp">
-
         <WhatsAppIcon className="w-7 h-7" />
       </a>
     </div>);

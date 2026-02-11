@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Leaf, Brain, Heart, FlaskConical, ClipboardList, CalendarCheck, Activity, MapPin, Phone, Star } from "lucide-react";
+import { Leaf, Brain, Heart, FlaskConical, ClipboardList, CalendarCheck, Activity, MapPin, Phone, Star, BookOpen, Award } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 
@@ -7,6 +7,8 @@ import erikaHero from "@/assets/erika-hero.jpeg";
 import erikaConsultorio from "@/assets/erika-consultorio.jpeg";
 import erikaBiorressonancia from "@/assets/erika-biorressonancia.jpeg";
 import erikaPortrait from "@/assets/erika-portrait.jpeg";
+import erikaCertificado from "@/assets/erika-certificado.jpeg";
+import erikaLivro from "@/assets/erika-livro.jpeg";
 
 const WA_NUMBER = "5511953675307";
 const waLink = (assunto: string) =>
@@ -41,7 +43,7 @@ const Index = () => {
         </div>
       </nav>
 
-      {/* Hero */}
+      {/* ═══════════ HERO ═══════════ */}
       <section className="pt-28 pb-20 md:pt-36 md:pb-28">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
@@ -85,16 +87,16 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Resumo Profissional — sem card, fundo curvo sutil */}
-      <section className="relative py-20">
-        {/* Divisor curvo topo */}
-        <div className="absolute top-0 left-0 right-0 overflow-hidden leading-[0]">
-          <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="w-full h-8 md:h-12">
-            <path d="M0,60 C480,0 960,0 1440,60 L1440,0 L0,0 Z" className="fill-background" />
-          </svg>
-        </div>
-        <div className="absolute inset-0 bg-card -z-10" />
-        <div className="max-w-6xl mx-auto px-6 pt-4">
+      {/* ── divisor: curva suave ── */}
+      <div className="relative h-10 md:h-16">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
+          <path d="M0,0 C480,80 960,80 1440,0 L1440,80 L0,80 Z" className="fill-card" />
+        </svg>
+      </div>
+
+      {/* ═══════════ RESUMO PROFISSIONAL ═══════════ */}
+      <section className="bg-card py-16 md:py-20">
+        <div className="max-w-6xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-5 gap-12 items-center">
             <motion.div variants={fadeUp} className="md:col-span-2 rounded-[2rem] overflow-hidden shadow-xl">
               <img src={erikaConsultorio} alt="Erika Gonçalves em seu consultório de nutrição integrativa" className="w-full h-auto object-cover" />
@@ -125,8 +127,15 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Diferenciais — sem cards, ícones com texto direto */}
-      <section className="py-20">
+      {/* ── divisor: diagonal sutil ── */}
+      <div className="relative h-8 md:h-12 bg-card">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
+          <path d="M0,60 L1440,0 L1440,60 Z" className="fill-background" />
+        </svg>
+      </div>
+
+      {/* ═══════════ DIFERENCIAIS ═══════════ */}
+      <section className="py-16 md:py-20">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center mb-16">
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4">
@@ -162,15 +171,16 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Serviços — cards mantidos (é o lugar certo para cards) com divisor diagonal */}
-      <section className="relative py-20">
-        <div className="absolute top-0 left-0 right-0 overflow-hidden leading-[0]">
-          <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="w-full h-6 md:h-10">
-            <path d="M0,0 L1440,48 L1440,0 Z" className="fill-background" />
-          </svg>
-        </div>
-        <div className="absolute inset-0 bg-card -z-10" />
-        <div className="max-w-6xl mx-auto px-6 pt-4">
+      {/* ── divisor: onda assimétrica ── */}
+      <div className="relative h-10 md:h-14">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
+          <path d="M0,40 C300,80 600,0 900,40 C1200,80 1440,20 1440,40 L1440,80 L0,80 Z" className="fill-card" />
+        </svg>
+      </div>
+
+      {/* ═══════════ SERVIÇOS ═══════════ */}
+      <section className="bg-card py-16 md:py-20">
+        <div className="max-w-6xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center mb-16">
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4">
               Serviços Especializados
@@ -218,15 +228,16 @@ const Index = () => {
             )}
           </motion.div>
         </div>
-        {/* Divisor curvo inferior */}
-        <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-[0] rotate-180">
-          <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="w-full h-6 md:h-10">
-            <path d="M0,48 C360,0 1080,0 1440,48 L1440,0 L0,0 Z" className="fill-background" />
-          </svg>
-        </div>
       </section>
 
-      {/* Processo de Atendimento — sem cards, layout limpo com timeline */}
+      {/* ── divisor: curva invertida ── */}
+      <div className="relative h-10 md:h-14 bg-card">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
+          <path d="M0,0 C360,80 1080,80 1440,0 L1440,80 L0,80 Z" className="fill-background" />
+        </svg>
+      </div>
+
+      {/* ═══════════ PROCESSO DE ATENDIMENTO ═══════════ */}
       <section className="py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
@@ -239,7 +250,6 @@ const Index = () => {
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="relative">
-            {/* Linha vertical */}
             <div className="absolute left-5 md:left-7 top-6 bottom-6 w-px bg-border" />
 
             <div className="space-y-10 md:space-y-12">
@@ -285,15 +295,16 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Para Quem É — grid assimétrico 3/5 */}
-      <section className="relative py-20">
-        <div className="absolute top-0 left-0 right-0 overflow-hidden leading-[0]">
-          <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="w-full h-8 md:h-12">
-            <path d="M0,0 C720,60 1440,0 1440,0 L1440,60 L0,60 Z" className="fill-background" />
-          </svg>
-        </div>
-        <div className="absolute inset-0 bg-card -z-10" />
-        <div className="max-w-6xl mx-auto px-6 pt-4">
+      {/* ── divisor: diagonal oposta ── */}
+      <div className="relative h-8 md:h-12">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
+          <path d="M0,0 L1440,60 L1440,60 L0,60 Z" className="fill-card" />
+        </svg>
+      </div>
+
+      {/* ═══════════ PARA QUEM É — grid 3/5 ═══════════ */}
+      <section className="bg-card py-16 md:py-20">
+        <div className="max-w-6xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-5 gap-12 items-center">
             <motion.div variants={fadeUp} className="md:col-span-3">
               <h2 className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-8">
@@ -322,8 +333,66 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Depoimentos — sem bordas, visual mais editorial */}
-      <section className="py-20">
+      {/* ── divisor: onda suave ── */}
+      <div className="relative h-10 md:h-14 bg-card">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
+          <path d="M0,20 C480,80 960,0 1440,40 L1440,80 L0,80 Z" className="fill-background" />
+        </svg>
+      </div>
+
+      {/* ═══════════ CREDENCIAIS — fotos livro e certificado ═══════════ */}
+      <section className="py-16 md:py-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center mb-12">
+            <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4">
+              Formação e Reconhecimento
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-muted-foreground max-w-2xl mx-auto">
+              Conhecimento técnico profundo aliado a uma prática clínica humanizada e em constante evolução.
+            </motion.p>
+          </motion.div>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <motion.div variants={fadeUp} className="flex gap-6 items-start">
+              <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0 mt-1">
+                <Award className="w-6 h-6 text-accent" />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-display text-xl font-semibold text-foreground mb-3">Especialização Contínua</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-5">
+                  Formação especializada em Nutrição Clínica Integrativa Funcional, Homeopatia e Neuronutrição, com certificações que garantem um atendimento seguro, atualizado e baseado em evidências.
+                </p>
+                <div className="rounded-2xl overflow-hidden shadow-lg">
+                  <img src={erikaCertificado} alt="Certificado de especialização de Erika Gonçalves" className="w-full h-auto object-cover" />
+                </div>
+              </div>
+            </motion.div>
+            <motion.div variants={fadeUp} className="flex gap-6 items-start">
+              <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-1">
+                <BookOpen className="w-6 h-6 text-secondary" />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-display text-xl font-semibold text-foreground mb-3">Conhecimento Compartilhado</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-5">
+                  Além do consultório, compartilho conhecimento para que mais pessoas tenham acesso a uma nutrição de qualidade, consciente e transformadora.
+                </p>
+                <div className="rounded-2xl overflow-hidden shadow-lg">
+                  <img src={erikaLivro} alt="Erika Gonçalves e seu trabalho com nutrição integrativa" className="w-full h-auto object-cover" />
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── divisor: curva suave ── */}
+      <div className="relative h-8 md:h-12">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
+          <path d="M0,60 C720,0 1440,60 1440,60 L1440,60 L0,60 Z" className="fill-card" />
+        </svg>
+      </div>
+
+      {/* ═══════════ DEPOIMENTOS ═══════════ */}
+      <section className="bg-card py-16 md:py-20">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center mb-16">
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-4">
@@ -363,22 +432,23 @@ const Index = () => {
         </div>
       </section>
 
-      {/* FAQ — fundo com divisor ondulado */}
-      <section className="relative py-20">
-        <div className="absolute top-0 left-0 right-0 overflow-hidden leading-[0]">
-          <svg viewBox="0 0 1440 50" preserveAspectRatio="none" className="w-full h-6 md:h-10">
-            <path d="M0,50 Q360,0 720,25 T1440,50 L1440,0 L0,0 Z" className="fill-background" />
-          </svg>
-        </div>
-        <div className="absolute inset-0 bg-card -z-10" />
-        <div className="max-w-3xl mx-auto px-6 pt-4">
+      {/* ── divisor: diagonal oposta ── */}
+      <div className="relative h-8 md:h-12 bg-card">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
+          <path d="M0,60 L1440,0 L1440,60 Z" className="fill-background" />
+        </svg>
+      </div>
+
+      {/* ═══════════ FAQ ═══════════ */}
+      <section className="py-16 md:py-20">
+        <div className="max-w-3xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-12 text-center">
               Perguntas Frequentes
             </motion.h2>
             <motion.div variants={fadeUp}>
               <Accordion type="single" collapsible className="space-y-3">
-                <AccordionItem value="1" className="bg-background rounded-xl border border-border px-6">
+                <AccordionItem value="1" className="bg-card rounded-xl border border-border px-6">
                   <AccordionTrigger className="font-display text-base md:text-lg font-semibold text-foreground hover:no-underline py-5">
                     Qual a diferença entre a nutrição comum e a integrativa?
                   </AccordionTrigger>
@@ -386,7 +456,7 @@ const Index = () => {
                     A principal diferença está no foco. A nutrição tradicional muitas vezes trata o sintoma ou conta calorias. Já a nutrição integrativa investiga a <strong className="text-foreground">causa raiz</strong> e enxerga o ser humano por trás do diagnóstico. Não basta tratar a doença: o objetivo é devolver saúde e equilíbrio para a pessoa como um todo.
                   </AccordionContent>
                 </AccordionItem>
-                <AccordionItem value="2" className="bg-background rounded-xl border border-border px-6">
+                <AccordionItem value="2" className="bg-card rounded-xl border border-border px-6">
                   <AccordionTrigger className="font-display text-base md:text-lg font-semibold text-foreground hover:no-underline py-5">
                     Vou ter que cortar tudo o que eu gosto de comer?
                   </AccordionTrigger>
@@ -400,8 +470,15 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Local de Atendimento — inline, sem cards */}
-      <section className="py-20">
+      {/* ── divisor: onda suave antes do local ── */}
+      <div className="relative h-10 md:h-14">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
+          <path d="M0,80 C480,0 960,0 1440,80 L1440,80 L0,80 Z" className="fill-card" />
+        </svg>
+      </div>
+
+      {/* ═══════════ LOCAL DE ATENDIMENTO ═══════════ */}
+      <section className="bg-card py-16 md:py-20">
         <div className="max-w-4xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="text-center">
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-10">
@@ -431,14 +508,16 @@ const Index = () => {
         </div>
       </section>
 
-      {/* CTA Final */}
-      <section className="relative py-20 bg-primary">
-        <div className="absolute top-0 left-0 right-0 overflow-hidden leading-[0]">
-          <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className="w-full h-6 md:h-8">
-            <path d="M0,40 L1440,0 L1440,0 L0,0 Z" className="fill-background" />
-          </svg>
-        </div>
-        <div className="max-w-3xl mx-auto px-6 text-center pt-4">
+      {/* ── divisor: diagonal para CTA ── */}
+      <div className="relative h-8 md:h-12 bg-card">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
+          <path d="M0,0 L1440,60 L1440,60 L0,60 Z" className="fill-primary" />
+        </svg>
+      </div>
+
+      {/* ═══════════ CTA FINAL ═══════════ */}
+      <section className="bg-primary py-16 md:py-20">
+        <div className="max-w-3xl mx-auto px-6 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             <motion.h2 variants={fadeUp} className="font-display text-3xl md:text-4xl font-semibold text-primary-foreground mb-6">
               Comece Sua Transformação Hoje
@@ -459,7 +538,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* ═══════════ FOOTER ═══════════ */}
       <footer className="py-12 bg-foreground">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">

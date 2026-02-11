@@ -79,11 +79,11 @@ const Index = () => {
               className="order-1 md:order-2 flex justify-center"
             >
               <div className="relative">
-                <div className="w-64 h-80 md:w-72 md:h-96 rounded-[2rem] overflow-hidden shadow-2xl">
-                  <img src={erikaHero} alt="Erika Gonçalves — Nutricionista Integrativa" className="w-full h-full object-cover object-top" />
+                <div className="w-72 h-96 md:w-80 md:h-[28rem] lg:w-96 lg:h-[32rem] rounded-[2rem] overflow-hidden shadow-2xl">
+                  <img src={erikaHero} alt="Erika Gonçalves — Nutricionista Integrativa" className="w-full h-full object-cover" />
                 </div>
-                <div className="absolute -bottom-3 -left-3 w-20 h-20 rounded-2xl bg-accent/20 -z-10" />
-                <div className="absolute -top-3 -right-3 w-24 h-24 rounded-full bg-primary/10 -z-10" />
+                <div className="absolute -bottom-4 -left-4 w-24 h-24 rounded-2xl bg-accent/20 -z-10" />
+                <div className="absolute -top-4 -right-4 w-32 h-32 rounded-full bg-primary/10 -z-10" />
               </div>
             </motion.div>
           </div>
@@ -94,8 +94,8 @@ const Index = () => {
       <section className="py-20 bg-card">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl max-h-[420px]">
-              <img src={erikaConsultorio} alt="Erika Gonçalves em seu consultório de nutrição integrativa" className="w-full h-full object-cover object-top" />
+            <motion.div variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl">
+              <img src={erikaConsultorio} alt="Erika Gonçalves em seu consultório de nutrição integrativa" className="w-full h-auto object-cover" />
             </motion.div>
             <motion.div variants={fadeUp}>
               <h2 className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-6">
@@ -154,11 +154,11 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Imagem Biorressonância — contained */}
-      <section className="py-12">
-        <div className="max-w-3xl mx-auto px-6">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl max-h-[400px]">
-            <img src={erikaBiorressonancia} alt="Atendimento com biorressonância magnética — Erika Gonçalves" className="w-full h-full object-cover object-top" />
+      {/* Imagem Biorressonância — compacta ao lado dos diferenciais */}
+      <section className="py-8">
+        <div className="max-w-2xl mx-auto px-6">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="rounded-2xl overflow-hidden shadow-lg">
+            <img src={erikaBiorressonancia} alt="Atendimento com biorressonância magnética — Erika Gonçalves" className="w-full h-auto object-cover" />
           </motion.div>
         </div>
       </section>
@@ -293,8 +293,8 @@ const Index = () => {
                 ))}
               </ul>
             </motion.div>
-            <motion.div variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl max-h-[400px]">
-              <img src={erikaPortrait} alt="Erika Gonçalves — Nutricionista Integrativa em São Paulo" className="w-full h-full object-cover object-top" />
+            <motion.div variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl">
+              <img src={erikaPortrait} alt="Erika Gonçalves — Nutricionista Integrativa em São Paulo" className="w-full h-auto object-cover" />
             </motion.div>
           </motion.div>
         </div>

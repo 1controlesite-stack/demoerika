@@ -1,12 +1,11 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { MessageCircle, ChevronDown, Leaf, Brain, Heart, FlaskConical, ClipboardList, CalendarCheck, Package, Activity, MapPin, Phone, Star } from "lucide-react";
+import { Leaf, Brain, Heart, FlaskConical, ClipboardList, CalendarCheck, Activity, MapPin, Phone, Star } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 import erikaHero from "@/assets/erika-hero.jpeg";
 import erikaConsultorio from "@/assets/erika-consultorio.jpeg";
 import erikaBiorressonancia from "@/assets/erika-biorressonancia.jpeg";
-import erikaLivro from "@/assets/erika-livro.jpeg";
 import erikaPortrait from "@/assets/erika-portrait.jpeg";
 
 const WA_NUMBER = "5511953675307";
@@ -37,7 +36,7 @@ const Index = () => {
             rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-full text-sm font-medium hover:opacity-90 transition-opacity"
           >
-            <MessageCircle className="w-4 h-4" />
+            <WhatsAppIcon className="w-4 h-4" />
             Agendar Consulta
           </a>
         </div>
@@ -68,7 +67,7 @@ const Index = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-medium text-base hover:opacity-90 transition-opacity shadow-lg"
                 >
-                  <MessageCircle className="w-5 h-5" />
+                  <WhatsAppIcon className="w-5 h-5" />
                   Agende sua Consulta
                 </a>
               </motion.div>
@@ -80,11 +79,11 @@ const Index = () => {
               className="order-1 md:order-2 flex justify-center"
             >
               <div className="relative">
-                <div className="w-72 h-96 md:w-80 md:h-[28rem] lg:w-96 lg:h-[32rem] rounded-[2rem] overflow-hidden shadow-2xl">
-                  <img src={erikaHero} alt="Erika Gonçalves — Nutricionista Integrativa" className="w-full h-full object-cover" />
+                <div className="w-64 h-80 md:w-72 md:h-96 rounded-[2rem] overflow-hidden shadow-2xl">
+                  <img src={erikaHero} alt="Erika Gonçalves — Nutricionista Integrativa" className="w-full h-full object-cover object-top" />
                 </div>
-                <div className="absolute -bottom-4 -left-4 w-24 h-24 rounded-2xl bg-accent/20 -z-10" />
-                <div className="absolute -top-4 -right-4 w-32 h-32 rounded-full bg-primary/10 -z-10" />
+                <div className="absolute -bottom-3 -left-3 w-20 h-20 rounded-2xl bg-accent/20 -z-10" />
+                <div className="absolute -top-3 -right-3 w-24 h-24 rounded-full bg-primary/10 -z-10" />
               </div>
             </motion.div>
           </div>
@@ -95,8 +94,8 @@ const Index = () => {
       <section className="py-20 bg-card">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl">
-              <img src={erikaConsultorio} alt="Erika Gonçalves em seu consultório de nutrição integrativa" className="w-full h-auto object-cover" />
+            <motion.div variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl max-h-[420px]">
+              <img src={erikaConsultorio} alt="Erika Gonçalves em seu consultório de nutrição integrativa" className="w-full h-full object-cover object-top" />
             </motion.div>
             <motion.div variants={fadeUp}>
               <h2 className="font-display text-3xl md:text-4xl font-semibold text-foreground mb-6">
@@ -117,7 +116,7 @@ const Index = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-primary font-medium hover:text-primary/80 transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
                 Converse comigo pelo WhatsApp
               </a>
             </motion.div>
@@ -155,11 +154,11 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Imagem Biorressonância */}
+      {/* Imagem Biorressonância — contained */}
       <section className="py-12">
-        <div className="max-w-4xl mx-auto px-6">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl">
-            <img src={erikaBiorressonancia} alt="Atendimento com biorressonância magnética — Erika Gonçalves" className="w-full h-auto object-cover" />
+        <div className="max-w-3xl mx-auto px-6">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl max-h-[400px]">
+            <img src={erikaBiorressonancia} alt="Atendimento com biorressonância magnética — Erika Gonçalves" className="w-full h-full object-cover object-top" />
           </motion.div>
         </div>
       </section>
@@ -208,7 +207,7 @@ const Index = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-medium text-accent-foreground bg-accent/20 hover:bg-accent/30 px-5 py-2.5 rounded-full transition-colors self-start"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   Saiba Mais
                 </a>
               </motion.div>
@@ -294,8 +293,8 @@ const Index = () => {
                 ))}
               </ul>
             </motion.div>
-            <motion.div variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl">
-              <img src={erikaPortrait} alt="Erika Gonçalves — Nutricionista Integrativa em São Paulo" className="w-full h-auto object-cover" />
+            <motion.div variants={fadeUp} className="rounded-[2rem] overflow-hidden shadow-xl max-h-[400px]">
+              <img src={erikaPortrait} alt="Erika Gonçalves — Nutricionista Integrativa em São Paulo" className="w-full h-full object-cover object-top" />
             </motion.div>
           </motion.div>
         </div>
@@ -417,7 +416,7 @@ const Index = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-primary-foreground text-foreground px-10 py-4 rounded-full font-semibold text-lg hover:opacity-90 transition-opacity shadow-xl"
             >
-              <MessageCircle className="w-6 h-6" />
+              <WhatsAppIcon className="w-6 h-6" />
               Fale Comigo no WhatsApp
             </motion.a>
           </motion.div>
@@ -441,7 +440,7 @@ const Index = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-background/80 hover:text-background text-sm transition-colors"
             >
-              <MessageCircle className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4" />
               (11) 95367-5307
             </a>
           </div>
@@ -461,7 +460,7 @@ const Index = () => {
         className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[hsl(142,70%,45%)] hover:bg-[hsl(142,70%,40%)] text-white rounded-full flex items-center justify-center shadow-xl transition-colors"
         aria-label="Conversar pelo WhatsApp"
       >
-        <MessageCircle className="w-7 h-7" />
+        <WhatsAppIcon className="w-7 h-7" />
       </a>
     </div>
   );

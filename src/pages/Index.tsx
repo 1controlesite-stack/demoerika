@@ -136,8 +136,8 @@ const Index = () => {
               Uma abordagem que vai além da contagem de calorias, investiga a causa raiz e trata o ser humano por inteiro.
             </motion.p>
           </motion.div>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid lg:grid-cols-3 gap-10 items-start">
-            <div className="lg:col-span-2 grid sm:grid-cols-2 gap-x-10 gap-y-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid lg:grid-cols-5 gap-8 items-stretch">
+            <div className="lg:col-span-3 grid sm:grid-cols-2 gap-x-10 gap-y-10 content-center">
               {[
               { icon: FlaskConical, title: "Biorressonância Magnética", desc: "Identificação de desequilíbrios orgânicos sutis para direcionar o tratamento com precisão." },
               { icon: Brain, title: "Neuronutrição", desc: "Cuidado integrado da saúde mental através da nutrição, tratando mente e corpo como unidade." },
@@ -155,7 +155,7 @@ const Index = () => {
                 </motion.div>
               )}
             </div>
-            <motion.div variants={fadeUp} className="rounded-2xl overflow-hidden shadow-xl hidden lg:block">
+            <motion.div variants={fadeUp} className="lg:col-span-2 rounded-2xl overflow-hidden shadow-xl hidden lg:block">
               <img src={erikaBiorressonancia} alt="Atendimento com biorressonância magnética" className="w-full h-full object-cover" />
             </motion.div>
           </motion.div>

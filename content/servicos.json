@@ -1,0 +1,9 @@
+{
+  "title": "Serviços Especializados",
+  "description": "Cada serviço é personalizado para atender suas necessidades individuais.",
+  "items": [
+    { "title": "Consulta Individual", "desc": "Avaliação completa com análise clínica, exames laboratoriais, bioimpedância e biorressonância. Atendimento humanizado focado nos seus objetivos." },
+    { "title": "Planos Trimestral e Semestral", "desc": "Acompanhamento contínuo com suporte ativo, ajustes no plano alimentar e monitoramento da sua evolução ao longo do tempo." },
+    { "title": "Análise de Exames", "desc": "Bioimpedância, exames laboratoriais detalhados e Biorressonância Magnética para compreender a origem dos seus sintomas." }
+  ]
+}

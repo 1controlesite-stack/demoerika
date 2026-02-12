@@ -1,0 +1,188 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: "pt"
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+slug:
+  encoding: "ascii"
+  clean_accents: true
+
+collections:
+  # ─── HERO ───
+  - name: "hero"
+    label: "🏠 Hero (Topo)"
+    files:
+      - name: "hero"
+        label: "Conteúdo do Hero"
+        file: "content/hero.json"
+        fields:
+          - { label: "Subtítulo superior", name: "subtitle", widget: "string" }
+          - { label: "Título principal (H1)", name: "title", widget: "string" }
+          - { label: "Descrição", name: "description", widget: "text" }
+          - { label: "Texto do botão", name: "cta_text", widget: "string" }
+          - { label: "Foto do Hero", name: "image", widget: "image" }
+
+  # ─── RESUMO PROFISSIONAL ───
+  - name: "resumo"
+    label: "👩‍⚕️ Resumo Profissional"
+    files:
+      - name: "resumo"
+        label: "Seção Quem é Erika"
+        file: "content/resumo.json"
+        fields:
+          - { label: "Título da seção", name: "title", widget: "string" }
+          - { label: "Parágrafo 1", name: "paragraph_1", widget: "text" }
+          - { label: "Parágrafo 2", name: "paragraph_2", widget: "text" }
+          - { label: "Parágrafo 3", name: "paragraph_3", widget: "text" }
+          - { label: "Texto do link WhatsApp", name: "cta_text", widget: "string" }
+          - { label: "Foto do consultório", name: "image", widget: "image" }
+
+  # ─── DIFERENCIAIS ───
+  - name: "diferenciais"
+    label: "✨ Diferenciais"
+    files:
+      - name: "diferenciais"
+        label: "Seção de Diferenciais"
+        file: "content/diferenciais.json"
+        fields:
+          - { label: "Título", name: "title", widget: "string" }
+          - { label: "Descrição", name: "description", widget: "text" }
+          - { label: "Foto da Biorressonância", name: "image", widget: "image" }
+          - label: "Itens"
+            name: "items"
+            widget: "list"
+            max: 4
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Descrição", name: "desc", widget: "text" }
+
+  # ─── SERVIÇOS ───
+  - name: "servicos"
+    label: "💼 Serviços"
+    files:
+      - name: "servicos"
+        label: "Cards de Serviços"
+        file: "content/servicos.json"
+        fields:
+          - { label: "Título da seção", name: "title", widget: "string" }
+          - { label: "Descrição da seção", name: "description", widget: "text" }
+          - label: "Serviços"
+            name: "items"
+            widget: "list"
+            max: 3
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Descrição", name: "desc", widget: "text" }
+
+  # ─── PROCESSO DE ATENDIMENTO ───
+  - name: "processo"
+    label: "📋 Processo de Atendimento"
+    files:
+      - name: "processo"
+        label: "Etapas do Atendimento"
+        file: "content/processo.json"
+        fields:
+          - { label: "Título da seção", name: "title", widget: "string" }
+          - { label: "Descrição da seção", name: "description", widget: "text" }
+          - label: "Etapas"
+            name: "steps"
+            widget: "list"
+            max: 5
+            fields:
+              - { label: "Número", name: "step", widget: "string" }
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Descrição", name: "desc", widget: "text" }
+
+  # ─── PARA QUEM É ───
+  - name: "publico"
+    label: "🎯 Para Quem É"
+    files:
+      - name: "publico"
+        label: "Público Ideal"
+        file: "content/publico.json"
+        fields:
+          - { label: "Título da seção", name: "title", widget: "string" }
+          - { label: "Foto", name: "image", widget: "image" }
+          - label: "Itens"
+            name: "items"
+            widget: "list"
+            field: { label: "Texto", name: "text", widget: "string" }
+
+  # ─── CREDENCIAIS ───
+  - name: "credenciais"
+    label: "🏅 Formação e Reconhecimento"
+    files:
+      - name: "credenciais"
+        label: "Credenciais"
+        file: "content/credenciais.json"
+        fields:
+          - { label: "Título da seção", name: "title", widget: "string" }
+          - { label: "Descrição da seção", name: "description", widget: "text" }
+          - { label: "Título Card 1", name: "card1_title", widget: "string" }
+          - { label: "Texto Card 1", name: "card1_text", widget: "text" }
+          - { label: "Foto Card 1 (Certificado)", name: "card1_image", widget: "image" }
+          - { label: "Título Card 2", name: "card2_title", widget: "string" }
+          - { label: "Texto Card 2", name: "card2_text", widget: "text" }
+          - { label: "Foto Card 2 (Livro)", name: "card2_image", widget: "image" }
+
+  # ─── DEPOIMENTOS ───
+  - name: "depoimentos"
+    label: "💬 Depoimentos"
+    files:
+      - name: "depoimentos"
+        label: "Depoimentos de Pacientes"
+        file: "content/depoimentos.json"
+        fields:
+          - { label: "Título da seção", name: "title", widget: "string" }
+          - label: "Depoimentos"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Nome", name: "name", widget: "string" }
+              - { label: "Texto", name: "text", widget: "text" }
+
+  # ─── FAQ ───
+  - name: "faq"
+    label: "❓ FAQ"
+    files:
+      - name: "faq"
+        label: "Perguntas Frequentes"
+        file: "content/faq.json"
+        fields:
+          - { label: "Título da seção", name: "title", widget: "string" }
+          - label: "Perguntas"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Pergunta", name: "question", widget: "string" }
+              - { label: "Resposta", name: "answer", widget: "text" }
+
+  # ─── LOCAL DE ATENDIMENTO ───
+  - name: "local"
+    label: "📍 Local de Atendimento"
+    files:
+      - name: "local"
+        label: "Informações de Atendimento"
+        file: "content/local.json"
+        fields:
+          - { label: "Título da seção", name: "title", widget: "string" }
+          - { label: "Título Presencial", name: "presencial_title", widget: "string" }
+          - { label: "Texto Presencial", name: "presencial_text", widget: "text" }
+          - { label: "Título Online", name: "online_title", widget: "string" }
+          - { label: "Texto Online", name: "online_text", widget: "text" }
+
+  # ─── CTA FINAL ───
+  - name: "cta"
+    label: "📣 CTA Final"
+    files:
+      - name: "cta"
+        label: "Chamada Final"
+        file: "content/cta.json"
+        fields:
+          - { label: "Título", name: "title", widget: "string" }
+          - { label: "Descrição", name: "description", widget: "text" }
+          - { label: "Texto do botão", name: "cta_text", widget: "string" }

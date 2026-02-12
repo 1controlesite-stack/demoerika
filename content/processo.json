@@ -1,0 +1,11 @@
+{
+  "title": "Como Funciona o Atendimento",
+  "description": "Do primeiro contato até o acompanhamento contínuo, cada etapa é pensada para cuidar de você com profundidade.",
+  "steps": [
+    { "step": "01", "title": "Questionário pré-consulta", "desc": "Antes do nosso encontro, você preenche um questionário detalhado por e-mail. Analiso cada resposta com antecedência para que a consulta seja 100% focada em você." },
+    { "step": "02", "title": "Consulta com investigação completa", "desc": "Realizamos a análise bioquímica dos seus exames de sangue, avaliação corporal com adipômetro e bioimpedância, além da Biorressonância Magnética para identificar desequilíbrios que exames tradicionais não captam." },
+    { "step": "03", "title": "Seu plano personalizado", "desc": "Em até 5 dias úteis você recebe: relatório detalhado sobre o seu organismo, plano alimentar adaptado à sua rotina e metas, e prescrição integrativa com suplementação e homeopatia quando necessário." },
+    { "step": "04", "title": "Suporte contínuo por 45 dias", "desc": "Você não fica sozinha depois da consulta. Ofereço acompanhamento ativo para tirar dúvidas, manter a motivação e garantir que a mudança de hábitos aconteça de verdade." },
+    { "step": "05", "title": "Ajustes e evolução", "desc": "O plano evolui junto com você. Fazemos adaptações sempre que necessário, buscando um caminho sustentável, prazeroso e eficiente para sua saúde física e mental." }
+  ]
+}

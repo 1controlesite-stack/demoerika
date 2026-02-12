@@ -1,0 +1,11 @@
+{
+  "title": "Diferenciais da Nutrição Integrativa",
+  "description": "Uma abordagem que vai além da contagem de calorias, investiga a causa raiz e trata o ser humano por inteiro.",
+  "image": "/uploads/erika-biorressonancia.jpeg",
+  "items": [
+    { "title": "Biorressonância Magnética", "desc": "Identificação de desequilíbrios orgânicos sutis para direcionar o tratamento com precisão." },
+    { "title": "Neuronutrição", "desc": "Cuidado integrado da saúde mental através da nutrição, tratando mente e corpo como unidade." },
+    { "title": "Homeopatia Integrativa", "desc": "Prescrição de compostos bioativos e homeopatia quando necessário ao seu caso." },
+    { "title": "Exames Detalhados", "desc": "Análise bioquímica completa com exames de sangue, bioimpedância e avaliação corporal." }
+  ]
+}

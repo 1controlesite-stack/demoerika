@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Painel de Edição — Erika Gonçalves</title>
+
+  <!-- Decap CMS -->
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+  <style>
+    /* ── Custom branding for Decap CMS ── */
+    :root {
+      --sage: #7A8B6F;
+      --sage-light: #e8ede5;
+      --petrol: #2C5F6E;
+      --sand: #F5F0EB;
+      --champagne: #C9A96E;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      background: var(--sand) !important;
+    }
+
+    /* Top bar */
+    [class*="AppHeader"] {
+      background: var(--petrol) !important;
+      box-shadow: 0 2px 12px rgba(44,95,110,0.15) !important;
+    }
+
+    /* Sidebar */
+    [class*="Sidebar"] {
+      background: white !important;
+      border-right: 1px solid #e5e1dc !important;
+    }
+
+    /* Buttons */
+    [class*="ToolbarButton"],
+    [class*="PublishButton"] {
+      background: var(--sage) !important;
+      border: none !important;
+      border-radius: 8px !important;
+      font-weight: 500 !important;
+      transition: all 0.2s ease !important;
+    }
+
+    [class*="ToolbarButton"]:hover,
+    [class*="PublishButton"]:hover {
+      background: var(--petrol) !important;
+      transform: translateY(-1px) !important;
+    }
+
+    /* Cards & entries */
+    [class*="ListCard"],
+    [class*="EntryCard"] {
+      border-radius: 12px !important;
+      border: 1px solid #e5e1dc !important;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
+      transition: box-shadow 0.2s ease !important;
+    }
+
+    [class*="ListCard"]:hover,
+    [class*="EntryCard"]:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+    }
+
+    /* Editor pane */
+    [class*="EditorControlPane"],
+    [class*="PreviewPaneFrame"] {
+      background: white !important;
+      border-radius: 12px !important;
+    }
+
+    /* Inputs */
+    [class*="TextField"] input,
+    [class*="TextField"] textarea,
+    [class*="ControlWidget"] input,
+    [class*="ControlWidget"] textarea {
+      border-radius: 8px !important;
+      border: 1px solid #d5d0ca !important;
+      padding: 10px 14px !important;
+      font-size: 14px !important;
+      transition: border-color 0.2s ease !important;
+    }
+
+    [class*="TextField"] input:focus,
+    [class*="TextField"] textarea:focus,
+    [class*="ControlWidget"] input:focus,
+    [class*="ControlWidget"] textarea:focus {
+      border-color: var(--sage) !important;
+      box-shadow: 0 0 0 3px rgba(122,139,111,0.15) !important;
+      outline: none !important;
+    }
+
+    /* Labels */
+    [class*="ControlLabel"],
+    label[class*="Label"] {
+      font-weight: 600 !important;
+      font-size: 13px !important;
+      color: #3a3a3a !important;
+      letter-spacing: 0.01em !important;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c5c0ba;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+</head>
+<body>
+</body>
+</html>

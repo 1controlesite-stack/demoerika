@@ -587,9 +587,15 @@ const Index = () => {
               (11) 95367-5307
             </a>
           </div>
-          <div className="border-t border-background/10 mt-8 pt-6 text-center">
+          <div className="border-t border-background/10 mt-8 pt-6 text-center space-y-1">
             <p className="text-background/40 text-xs">
               © {new Date().getFullYear()} Erika Gonçalves Nutrição Integrativa. Todos os direitos reservados.
+            </p>
+            <p className="text-background/40 text-xs">
+              Feito por{" "}
+              <a href="https://kenkya.com.br" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-accent/80 transition-colors font-medium">
+                Kenkya
+              </a>
             </p>
           </div>
         </div>

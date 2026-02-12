@@ -361,7 +361,7 @@ const Index = () => {
             </motion.p>
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid md:grid-cols-2 gap-10 md:gap-14">
-            <motion.div variants={fadeUp}>
+            <motion.div variants={fadeUp} className="relative">
               <div className="flex gap-4 items-center mb-5">
                 <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
                   <Award className="w-5 h-5 text-accent" />
@@ -371,11 +371,13 @@ const Index = () => {
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
                 Formação especializada em Nutrição Clínica Integrativa Funcional, Homeopatia e Neuronutrição, com certificações que garantem um atendimento seguro, atualizado e baseado em evidências.
               </p>
-              <div className="rounded-2xl overflow-hidden shadow-lg">
+              <div className="rounded-2xl overflow-hidden shadow-2xl ring-1 ring-border/30 transform hover:scale-[1.02] transition-transform duration-500">
                 <img src={erikaCertificado} alt="Certificado de especialização de Erika Gonçalves" className="w-full h-auto object-cover" />
               </div>
+              <div className="absolute -bottom-3 -right-3 w-20 h-20 rounded-2xl bg-accent/15 -z-10" />
+              <div className="absolute -top-3 -left-3 w-16 h-16 rounded-full bg-primary/10 -z-10" />
             </motion.div>
-            <motion.div variants={fadeUp}>
+            <motion.div variants={fadeUp} className="relative">
               <div className="flex gap-4 items-center mb-5">
                 <div className="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
                   <BookOpen className="w-5 h-5 text-secondary" />
@@ -385,9 +387,11 @@ const Index = () => {
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
                 Além do consultório, compartilho conhecimento para que mais pessoas tenham acesso a uma nutrição de qualidade, consciente e transformadora.
               </p>
-              <div className="rounded-2xl overflow-hidden shadow-lg">
+              <div className="rounded-2xl overflow-hidden shadow-2xl ring-1 ring-border/30 transform hover:scale-[1.02] transition-transform duration-500">
                 <img src={erikaLivro} alt="Erika Gonçalves e seu trabalho com nutrição integrativa" className="w-full h-auto object-cover" />
               </div>
+              <div className="absolute -bottom-3 -left-3 w-24 h-24 rounded-full bg-secondary/10 -z-10" />
+              <div className="absolute -top-3 -right-3 w-14 h-14 rounded-2xl bg-accent/10 -z-10" />
             </motion.div>
           </motion.div>
         </div>
@@ -471,6 +475,22 @@ const Index = () => {
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
                     De forma alguma. Nutrição Integrativa não é sobre dieta restritiva. Através da Biorressonância e da análise da sua individualidade bioquímica, identifico o que é compatível com o seu organismo. Às vezes, um alimento considerado "saudável" pode estar inflamando o seu corpo. O foco é <strong className="text-foreground">substituir o que te agride por aquilo que te nutre e te dá energia</strong>.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="3" className="bg-card rounded-xl border border-border px-6">
+                  <AccordionTrigger className="font-display text-base md:text-lg font-semibold text-foreground hover:no-underline py-5">
+                    Quais problemas de saúde a nutrição integrativa trata?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
+                    <p className="mb-3">
+                      Nosso organismo funciona como uma verdadeira orquestra, por isso com o meu acompanhamento você pode ser cuidado tanto para o tratamento quanto para a prevenção:
+                    </p>
+                    <p className="mb-3">
+                      Desequilíbrios hormonais, transtornos emocionais, problemas intestinais e inflamatórios, doenças metabólicas como obesidade, diabetes e câncer, alterações da tireoide, doenças autoimunes, disfunções cardiovasculares, baixa imunidade, fadiga crônica, dificuldades de fertilidade, impotência sexual, saúde da mulher, alterações de pele, cabelo e envelhecimento precoce.
+                    </p>
+                    <p>
+                      A nutrição integrativa estimula sua <strong className="text-foreground">energia vital</strong> para que seu organismo volte ao equilíbrio e permaneça saudável em todas as fases da vida.
+                    </p>
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
